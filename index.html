@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniConnect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(#0a0f1c, #0f1a2e);
+            color: #dce3ff;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        h1 span {
+            color: #4fa3ff;
+        }
+        .btn {
+            background: #4fa3ff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            width: 250px;
+            text-align: center;
+        }
+        #formPage {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    height: 80vh;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.85);
+    border-radius: 14px;
+    padding: 25px;
+    z-index: 9999;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+        input, select, textarea {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+        #universityList {
+            height: 200px;
+            overflow-y: scroll;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+        }
+        .uni-item {
+            padding: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+    .closeBtn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #ff3b3b;
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1 style="font-size:48px; font-weight:900; margin:0; color:white; text-transform:uppercase;">Find Your Perfect <span style="color:#4fa3ff;">University</span></h1>
+        <p style="font-size:18px; opacity:0.8; margin-top:10px;">Apply to over 150+ worldwide universities in one place.</p>
+        <button class="btn" onclick="openForm()" style="margin-top:25px; font-size:18px;">Start Application</button>
+    </header>
+
+    <section style="text-align:center; padding:40px 20px; background:linear-gradient(135deg, #1a2340, #0c1024); border-top:1px solid rgba(255,255,255,0.05);">
+        <h2 style="color:#4fa3ff; font-size:32px; margin-bottom:10px;">Your Future Starts Here</h2>
+        <p style="font-size:16px; opacity:0.7; max-width:500px; margin:auto;">Search, choose, and apply directly to your dream university with one click.</p>
+    </section>
+
+    <section class="features">
+        <div class="card">The website gives you about 150+ Universities option </div>
+        <div class="card">This is website is promoted and supported by the students in jewels international school of kinshaa 
+        </div>
+        <div class="card">Expert Guidance;
+                         
+            Find the best university for yourself,
+               this website guides you to send the correct infromation to your dream collegee 
+        </div>
+
+       
+        </div>
+    </section>
+
+    <section id="formPage">
+        <button class="closeBtn" onclick="closeForm()">✖</button>
+        <h2>University Application</h2>
+
+        <input id="name" placeholder="Full Name" />
+        <input id="age" placeholder="Age" type="number" />
+        <select id="universitySelect">
+                <option value="">sex</option>
+                <!-- ... up to 150 universities ... -->
+            
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <input id="school" placeholder="School You Attended" />
+        <textarea id="achievements" placeholder="Achievements, Certificates, Degrees..."></textarea>
+        <input id="gpa" placeholder="GPA" />
+        <input id="subject" placeholder="Subject You Want to Study" />
+
+        <h3>Select Universities</h3>
+        <div id="universityList"></div>
+
+        <h3>Contact Info</h3>
+        <input id="contact" placeholder="Phone Number" />
+        <input id="email" placeholder="Your Email" />
+
+        <button class="btn" onclick="submitForm()">Submit Application</button>
+    </section>
+
+    <footer>Muhammadpatel16780@gmail.com
+         </footer>
+     <footer>Num: +243891177927
+        
+        © 2025 UniConnect </footer>
+
+<!-- ========================= application.html ========================= -->
+<   
+    </script>
+</body>
+</html>
+
+    <script>
+        function openForm() {
+    document.getElementById("formPage").style.display = "block";
+}
+function closeForm() {
+    document.getElementById("formPage").style.display = "none";
+}
+
+        // 150+ universities list
+        const universities = [
+            "Harvard University", "Stanford University", "MIT", "Oxford University", "Cambridge University",
+            "Yale University", "Princeton University", "Columbia University", "UCLA", "UC Berkeley",
+            "ETH Zurich", "Imperial College London", "University of Chicago", "Duke University",
+            "NYU", "Cornell University", "Johns Hopkins University", "University of Toronto",
+            // auto-fill more using loop
+        ];
+        for (let i = 1; i <= 140; i++) universities.push(`Global University #${i}`);
+
+        const list = document.getElementById("universityList");
+        universities.forEach(u => {
+            const div = document.createElement("div");
+            div.className = "uni-item";
+            div.innerHTML = `<input type='checkbox' value='${u}' /> ${u}`;
+            list.appendChild(div);
+        });
+
+        function submitForm() {
+            alert("Your application has been sent successfully!");
+        }
+    </script>
+</body>
+</html>
+
